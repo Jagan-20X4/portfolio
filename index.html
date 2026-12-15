@@ -421,6 +421,15 @@ body.ready footer{opacity:1}
   .foot-base{justify-content:flex-start;gap:1rem}
   .foot-base .meta-mono{font-size:.625rem}
 }
+/* Resume preview: PDF viewer on computers, picture on phones */
+.resume-img,.resume-tap{display:none}
+@media(max-width:760px){
+  .resume-shot{aspect-ratio:auto!important}
+  .resume-shot object{display:none}
+  .resume-img{display:block;background:#fff}
+  .resume-img img{display:block;width:100%;height:auto}
+  .resume-tap{display:block;text-align:center;margin-top:.9rem;font-family:var(--mono);font-size:.6875rem;color:var(--faint)}
+}
 @media(max-width:420px){
   .actions{gap:.75rem 1rem}
   .chip{font-size:.5625rem}
@@ -976,12 +985,17 @@ body.ready footer{opacity:1}
   <div class="sec flush">
     <div class="shell">
       <div class="sec-head rv"><div><span class="eyebrow">preview</span></div></div>
-      <div class="shot rv" style="aspect-ratio:8.5/11;max-width:760px;margin-inline:auto">
+      <div class="shot rv resume-shot" style="aspect-ratio:8.5/11;max-width:760px;margin-inline:auto">
         <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">resume.pdf</span></div>
         <object class="canvas-slot" data="resume.pdf#view=FitH&amp;toolbar=0" type="application/pdf" aria-label="Resume of Ch Jagan Subudhi" style="width:100%;height:calc(100% - 26px);background:#fff">
           <a href="resume.pdf" target="_blank" rel="noopener">Open resume.pdf</a>
         </object>
+        <!-- Phones can't show a PDF inside the page, so they get this picture of it instead. -->
+        <a class="resume-img" href="resume.pdf" target="_blank" rel="noopener" aria-label="Open the full resume PDF">
+          <img src="resume-preview.jpg" alt="Resume of Ch Jagan Subudhi" width="1200" height="1697" loading="lazy">
+        </a>
       </div>
+      <p class="resume-tap">Tap the resume to open the full PDF.</p>
     </div>
   </div>
 
