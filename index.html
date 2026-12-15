@@ -1062,7 +1062,7 @@ body.ready footer{opacity:1}
     <div class="tick" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h3 id="thanksTitle">Thank you, <em class="who"></em>!</h3>
     <p id="thanksText">Your message is in. I&rsquo;ll reply to your email within a day or two.</p>
-    <button class="btn solid ok" type="button">Done</button>
+    <button class="btn solid ok" type="button">Back to home <span class="arw">&rarr;</span></button>
   </div>
 </div>
 
@@ -1407,17 +1407,17 @@ body.ready footer{opacity:1}
   var WEB3FORMS_KEY = '0aa31096-285b-4a30-91da-ab598d23f909';
 
   /* ══ thank-you pop-up ═══════════════════════════════ */
-  var thanks = document.getElementById('thanks'), thanksBack = null;
+  var thanks = document.getElementById('thanks');
   function showThanks(name) {
     thanks.querySelector('.who').textContent = name.split(/\s+/)[0];
-    thanksBack = document.activeElement;
     thanks.classList.add('open');
     thanks.querySelector('.ok').focus();
   }
   function hideThanks() {
     if (!thanks.classList.contains('open')) return;
     thanks.classList.remove('open');
-    if (thanksBack && thanksBack.focus) thanksBack.focus();
+    /* send the visitor to the home page so they can keep exploring */
+    if (location.hash !== '#/') location.hash = '#/';
   }
   thanks.querySelector('.ok').addEventListener('click', hideThanks);
   thanks.querySelector('.x').addEventListener('click', hideThanks);
